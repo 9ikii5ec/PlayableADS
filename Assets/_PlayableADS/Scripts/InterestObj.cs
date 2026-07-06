@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.InputSystem;
 
 public class InterestObj : MonoBehaviour
 {
@@ -20,8 +19,8 @@ public class InterestObj : MonoBehaviour
 
     private void Start()
     {
-        pathDrawer = FindFirstObjectByType<BezierPathDrawer>();
-        player = FindFirstObjectByType<Player>();
+        pathDrawer = FindObjectOfType<BezierPathDrawer>();
+        player = FindObjectOfType<Player>();
     }
 
     private void Update()
@@ -29,23 +28,8 @@ public class InterestObj : MonoBehaviour
         if (Camera.main == null)
             return;
 
-        Vector2 pos;
-        bool pressed;
-
-        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Began)
-        {
-            pos = Touchscreen.current.primaryTouch.position.ReadValue();
-            pressed = true;
-        }
-        else if (Mouse.current != null)
-        {
-            pos = Mouse.current.position.ReadValue();
-            pressed = Mouse.current.leftButton.wasPressedThisFrame;
-        }
-        else
-        {
-            return;
-        }
+        Vector2 pos = Input.mousePosition;
+        bool pressed = Input.GetMouseButtonDown(0);
 
         Ray ray = Camera.main.ScreenPointToRay(pos);
         bool hit = Physics.Raycast(ray, out RaycastHit hitInfo)

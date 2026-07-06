@@ -1,6 +1,5 @@
 using Luna.Unity.FacebookInstantGames;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class CtaObject : MonoBehaviour
 {
@@ -9,29 +8,15 @@ public class CtaObject : MonoBehaviour
         if (Camera.main == null)
             return;
 
-        Vector2 pos;
-        bool pressed;
-
-        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Began)
-        {
-            pos = Touchscreen.current.primaryTouch.position.ReadValue();
-            pressed = true;
-        }
-        else if (Mouse.current != null)
-        {
-            pos = Mouse.current.position.ReadValue();
-            pressed = Mouse.current.leftButton.wasPressedThisFrame;
-        }
-        else
-        {
+        if (!Input.GetMouseButtonDown(0))
             return;
-        }
 
+        Vector2 pos = Input.mousePosition;
         Ray ray = Camera.main.ScreenPointToRay(pos);
         bool hit = Physics.Raycast(ray, out RaycastHit hitInfo)
                    && hitInfo.collider.gameObject == gameObject;
 
-        if (hit && pressed)
+        if (hit)
         {
             Luna.Unity.Playable.InstallFullGame();
         }
