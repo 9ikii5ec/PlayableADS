@@ -102,6 +102,9 @@ public class Player : Entity
                 _chest.PlayAnim();
                 _chest.interestObj.enabled = false;
 
+                PlaySound("Kick 1");
+                PlaySound("Male Yelling Victorious Yes 1");
+
                 return;
             }
 
@@ -118,6 +121,8 @@ public class Player : Entity
                     ChangeHP(HP + _beforeHP);
                     _enemy.VFXAnimate("Electricity");
                     _enemy.interestObj.enabled = false;
+                    PlaySound("Kick 1");
+                    PlaySound("Electric_Hit_01");
 
                 }
                 else
@@ -129,6 +134,8 @@ public class Player : Entity
                         canInteraction = false;
                         animator.SetTrigger(PlayerDie);
                         mainUI.SetActive(true);
+                        PlaySound("Hurt Male_death");
+                        _enemy.PlaySound("Explosion_Debris_02");
                     }
                 }
 

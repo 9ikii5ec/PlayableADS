@@ -50,18 +50,23 @@ public class BezierPathDrawer : MonoBehaviour
             return;
 
         Vector3 playerPos = from.position;
-        Vector3 toTarget = to.position - playerPos;
+        Vector3 targetPos = to.position;
 
         List<Vector3> filtered = new List<Vector3>();
         filtered.Add(knots[0]);
 
+        Vector3 lastKept = knots[0];
+
         for (int i = 1; i < knots.Count - 1; i++)
         {
-            Vector3 toWaypoint = knots[i] - playerPos;
-            float dot = Vector3.Dot(toWaypoint, toTarget);
+            float distDirect = Vector3.Distance(lastKept, targetPos);
+            float distViaWP = Vector3.Distance(lastKept, knots[i]) + Vector3.Distance(knots[i], targetPos);
 
-            if (dot >= 0)
+            if (distViaWP <= distDirect * 1.5f)
+            {
                 filtered.Add(knots[i]);
+                lastKept = knots[i];
+            }
         }
 
         filtered.Add(knots[knots.Count - 1]);

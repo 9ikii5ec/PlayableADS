@@ -6,10 +6,12 @@ public class MainUI : MonoBehaviour
 {
     [SerializeField] GameObject panel;
     [SerializeField] Button button;
+    [SerializeField] AudioSource source;
 
     public void SetActive(bool _state)
     {
         panel.SetActive(_state);
+        source.Play();
     }
 
     private void ButtonAnimation()
@@ -19,6 +21,7 @@ public class MainUI : MonoBehaviour
 
     public void CTA()
     {
-
+        Luna.Unity.Playable.InstallFullGame();
+        source.Play();
     }
 }

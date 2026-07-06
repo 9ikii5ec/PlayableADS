@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class Entity : MonoBehaviour
@@ -7,6 +8,8 @@ public class Entity : MonoBehaviour
     public TextMeshPro HPText;
     public Animator VFX;
     public InterestObj interestObj;
+    public AudioSource source;
+    public List<AudioClip> clips;
 
     private void Awake()
     {
@@ -24,5 +27,15 @@ public class Entity : MonoBehaviour
     public void VFXAnimate(string _animName)
     {
         VFX.SetTrigger(_animName);
+    }
+
+    public void PlaySound(string _soundName)
+    {
+        foreach (AudioClip clip in clips)
+        {
+            if (_soundName == clip.name)
+                source.clip = clip;
+            source.Play();
+        }
     }
 }
