@@ -7,6 +7,9 @@ public class BezierPathDrawer : MonoBehaviour
     [Header("Path Settings")]
     public GameObject PointPrefab;
 
+    [Tooltip("Родитель для спавна шагов (если null — используется transform)")]
+    public Transform StepsParent;
+
     [Tooltip("Расстояние между точками пути")]
     public float Spacing = 0.5f;
 
@@ -16,6 +19,8 @@ public class BezierPathDrawer : MonoBehaviour
     public float CascadeDelay = 0.03f;
 
     public bool HasPath => spawnedPoints.Count > 0;
+
+    public List<Vector3> LastPathPoints { get; private set; } = new List<Vector3>();
 
     private List<GameObject> spawnedPoints = new List<GameObject>();
     private Sequence currentSequence;
@@ -41,19 +46,26 @@ public class BezierPathDrawer : MonoBehaviour
 
         knots.Add(to.position);
 
-        Debug.DrawLine(to.position, to.position + Vector3.up * 5, Color.red, 10f);
-        Debug.Log($"[BezierPathDrawer] to.position={to.position} to.name={to.name}");
-
         if (knots.Count < 2)
             return;
 
-        Debug.Log("----- PATH -----");
-        for (int i = 0; i < knots.Count; i++)
-            Debug.Log($"  knot {i}: {knots[i]}");
+        Vector3 playerPos = from.position;
+        Vector3 toTarget = to.position - playerPos;
 
-        Debug.Log("----- SEGMENTS -----");
-        for (int i = 0; i < knots.Count - 1; i++)
-            Debug.Log($"  {i}→{i + 1}: {Vector3.Distance(knots[i], knots[i + 1]):F2}");
+        List<Vector3> filtered = new List<Vector3>();
+        filtered.Add(knots[0]);
+
+        for (int i = 1; i < knots.Count - 1; i++)
+        {
+            Vector3 toWaypoint = knots[i] - playerPos;
+            float dot = Vector3.Dot(toWaypoint, toTarget);
+
+            if (dot >= 0)
+                filtered.Add(knots[i]);
+        }
+
+        filtered.Add(knots[knots.Count - 1]);
+        knots = filtered;
 
         List<Vector3> points = new List<Vector3>();
 
@@ -73,11 +85,14 @@ public class BezierPathDrawer : MonoBehaviour
 
         points.Add(knots[knots.Count - 1]);
 
+        LastPathPoints = new List<Vector3>(points);
+
         currentSequence = DOTween.Sequence();
 
         for (int i = 0; i < points.Count; i++)
         {
-            GameObject obj = Instantiate(PointPrefab, points[i], Quaternion.identity, transform);
+            Transform parent = StepsParent != null ? StepsParent : transform;
+            GameObject obj = Instantiate(PointPrefab, points[i], Quaternion.identity, parent);
             obj.transform.localScale = Vector3.zero;
             spawnedPoints.Add(obj);
 
@@ -85,6 +100,16 @@ public class BezierPathDrawer : MonoBehaviour
             currentSequence.Join(
                 obj.transform.DOScale(Vector3.one, FadeInDuration).SetDelay(delay).SetEase(Ease.OutBack)
             );
+        }
+    }
+
+    public void RemoveFirstPoint()
+    {
+        if (spawnedPoints.Count > 0)
+        {
+            if (spawnedPoints[0] != null)
+                Destroy(spawnedPoints[0]);
+            spawnedPoints.RemoveAt(0);
         }
     }
 

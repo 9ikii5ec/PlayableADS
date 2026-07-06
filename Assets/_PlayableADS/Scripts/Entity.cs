@@ -1,0 +1,28 @@
+﻿using TMPro;
+using UnityEngine;
+
+public class Entity : MonoBehaviour
+{
+    public int HP;
+    public TextMeshPro HPText;
+    public Animator VFX;
+    public InterestObj interestObj;
+
+    private void Awake()
+    {
+        ChangeHP(HP);
+    }
+
+    public void ChangeHP(int _HP)
+    {
+        HP = _HP;
+        if (HP <= 0)
+            HP = 0;
+        HPText.text = HP.ToString();
+    }
+
+    public void VFXAnimate(string _animName)
+    {
+        VFX.SetTrigger(_animName);
+    }
+}

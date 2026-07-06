@@ -1,0 +1,48 @@
+{
+    "BuildID": "7f1db2e0-a5c9-41a8-9311-c1c1d2aa6121",
+    "Command": "project:build",
+    "ProjectID": "a5bf603ff57ffb742b4205beb72682d9",
+    "ProjectStateHash": "d87711d5ad985656a62f02f9522e39cfe922e164c5deebbdb32e3abaf698601d",
+    "StageCompletedAt": 2,
+    "EarliestFatalError": 0,
+    "StartTime": 1783333743016,
+    "EndTime": 1783333749833,
+    "PlaygroundUserID": 21453,
+    "OperatingSystem": "win32",
+    "TargetPlatform": "develop",
+    "UnityVersion": "6000.3.18f1",
+    "LunaVersion": "7.2.0",
+    "LogCount": 1,
+    "Logs": [
+        {
+            "LogID": "7f3ad474-e8ea-4ee0-99df-ff9faf25b360",
+            "Timestamp": 1783333749393,
+            "Stage": 1,
+            "Severity": 1,
+            "ErrorType": 0,
+            "ErrorCode": "LP1025",
+            "Description": "ExportCollectionException: ScenesCollection",
+            "Details": [
+                "Exception: ExportCollectionException\nScenesCollection\n<invalid>\nAsset couldn't be collected!",
+                "Caused by: System.TypeInitializationException\nThe type initializer for ' . ‶' threw an exception.",
+                "Caused by: Luna.Unity.Utils.ReflectionException\nReflection Error ( Possible unsupported unity version! ) : Field not found!",
+                "Caused by: System.MissingFieldException\nField 'UnityEditor.BuiltinResource.m_InstanceID' not found."
+            ],
+            "DescriptionValues": [
+                "ScenesCollection\n<invalid>\nAsset couldn't be collected!",
+                "The type initializer for ' . ‶' threw an exception.",
+                "Reflection Error ( Possible unsupported unity version! ) : Field not found!",
+                "Field 'UnityEditor.BuiltinResource.m_InstanceID' not found."
+            ],
+            "DetailsValues": [
+                "<invalid>"
+            ],
+            "LogCount": 1,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 0
+        }
+    ]
+}

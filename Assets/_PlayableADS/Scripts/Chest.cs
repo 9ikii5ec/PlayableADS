@@ -1,10 +1,11 @@
 using Sirenix.OdinInspector;
+using TMPro;
 using UnityEngine;
 
-public class Chest : MonoBehaviour
+public class Chest : Entity
 {
     private Animator animator;
-    private readonly string ChestOpen = "Open";
+    private const string ChestOpen = "Open";
 
     private void Awake()
     {
