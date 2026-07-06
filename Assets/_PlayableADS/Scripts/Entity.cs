@@ -31,11 +31,16 @@ public class Entity : MonoBehaviour
 
     public void PlaySound(string _soundName)
     {
+        Debug.Log($"[Entity] PlaySound: {_soundName} on {gameObject.name}");
         foreach (AudioClip clip in clips)
         {
             if (_soundName == clip.name)
+            {
                 source.clip = clip;
-            source.Play();
+                source.Play();
+                return;
+            }
         }
+        Debug.LogWarning($"[Entity] Sound not found: {_soundName} on {gameObject.name}");
     }
 }

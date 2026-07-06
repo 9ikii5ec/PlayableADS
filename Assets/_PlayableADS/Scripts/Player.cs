@@ -77,72 +77,83 @@ public class Player : Entity
 
         animator.SetBool(PlayerRun, false);
 
-        CheckInteraction();
+        CheckInteraction(InterestObj.Current);
+        InterestObj.Current = null;
     }
 
-    private void CheckInteraction()
+    private void CheckInteraction(InterestObj target)
     {
+        if (target == null)
+        {
+            Debug.Log("[CheckInteraction] No target, skipping");
+            OnEndInteraction?.Invoke();
+            return;
+        }
+
         Collider[] hits = Physics.OverlapSphere(transform.position, InteractionRadius);
+        Debug.Log($"[CheckInteraction] target={target.name}, hits={hits.Length}");
 
         foreach (var hit in hits)
         {
-            if (hit.gameObject == gameObject)
-                continue;
+            Debug.Log($"[CheckInteraction] hit: {hit.gameObject.name}");
+        }
 
-            if (hit.TryGetComponent<Chest>(out var _chest))
+        if (target.TryGetComponent<Chest>(out var _chest))
+        {
+            Debug.Log($"[CheckInteraction] >>> CHEST: {target.name}, HP={_chest.HP}");
+            animator.SetBool(PlayerRun, false);
+            animator.SetTrigger(PlayerAttack);
+
+            int _beforeHP = _chest.HP;
+            _chest.ChangeHP(0);
+            ChangeHP(HP + _beforeHP);
+
+            _chest.VFXAnimate("Sparks");
+            _chest.PlayAnim();
+            _chest.interestObj.enabled = false;
+
+            _chest.PlaySound("403005__inspectorj__ui-confirmation-alert-a4");
+            PlaySound("Kick 1");
+            PlaySound("Male Yelling Victorious Yes 1");
+            return;
+        }
+
+        if (target.TryGetComponent<Enemy>(out var _enemy))
+        {
+            Debug.Log($"[CheckInteraction] >>> ENEMY: {target.name}, HP={_enemy.HP}");
+            if (CheckStat(_enemy))
             {
+                Debug.Log("[CheckInteraction] >>> Player WINS");
                 animator.SetBool(PlayerRun, false);
                 animator.SetTrigger(PlayerAttack);
 
-                int _beforeHP = _chest.HP;
-                _chest.ChangeHP(0);
+                _enemy.PlayAnim("Die");
+                int _beforeHP = _enemy.HP;
+                _enemy.ChangeHP(_enemy.HP - HP);
                 ChangeHP(HP + _beforeHP);
-
-                _chest.VFXAnimate("Sparks");
-                _chest.PlayAnim();
-                _chest.interestObj.enabled = false;
-
-                _chest.PlaySound("403005__inspectorj__ui-confirmation-alert-a4");
+                _enemy.VFXAnimate("Electricity");
+                _enemy.interestObj.enabled = false;
                 PlaySound("Kick 1");
-                PlaySound("Male Yelling Victorious Yes 1");
-
-                return;
+                _enemy.PlaySound("Electric_Hit_01");
             }
-
-            if (hit.TryGetComponent<Enemy>(out var _enemy))
+            else
             {
-                if (CheckStat(_enemy))
+                Debug.Log("[CheckInteraction] >>> Player LOSES");
+                _enemy.VFXAnimate("Explosion");
+                ChangeHP(HP - _enemy.HP);
+                if (HP <= 0)
                 {
-                    animator.SetBool(PlayerRun, false);
-                    animator.SetTrigger(PlayerAttack);
-
-                    _enemy.PlayAnim("Die");
-                    int _beforeHP = _enemy.HP;
-                    _enemy.ChangeHP(_enemy.HP - HP);
-                    ChangeHP(HP + _beforeHP);
-                    _enemy.VFXAnimate("Electricity");
-                    _enemy.interestObj.enabled = false;
-                    PlaySound("Kick 1");
-                    PlaySound("Electric_Hit_01");
-
+                    canInteraction = false;
+                    animator.SetTrigger(PlayerDie);
+                    mainUI.SetActive(true);
+                    PlaySound("Hurt Male_death");
+                    _enemy.PlaySound("Explosion_Debris_02");
                 }
-                else
-                {
-                    _enemy.VFXAnimate("Explosion");
-                    ChangeHP(HP - _enemy.HP);
-                    if (HP <= 0)
-                    {
-                        canInteraction = false;
-                        animator.SetTrigger(PlayerDie);
-                        mainUI.SetActive(true);
-                        PlaySound("Hurt Male_death");
-                        _enemy.PlaySound("Explosion_Debris_02");
-                    }
-                }
-
-                return;
             }
+            return;
         }
+
+        Debug.Log($"[CheckInteraction] Target {target.name} has no Chest or Enemy component");
         OnEndInteraction?.Invoke();
     }
 

@@ -83,6 +83,7 @@ public class InterestObj : MonoBehaviour
         if (pathDrawer == null || !player.canInteraction)
             return;
 
+        Debug.Log($"[InterestObj] HoverEnter: {gameObject.name}");
         Current = this;
         if (player != null && player.transform.parent != null)
             pathDrawer.StepsParent = player.transform.parent;
@@ -98,15 +99,22 @@ public class InterestObj : MonoBehaviour
     private void OnClick()
     {
         if (player == null || pathDrawer == null || !pathDrawer.HasPath || !player.canInteraction)
+        {
+            Debug.Log($"[InterestObj] Click BLOCKED on {gameObject.name}: player={player != null}, pathDrawer={pathDrawer != null}, hasPath={pathDrawer?.HasPath}, canInteract={player?.canInteraction}");
             return;
+        }
 
         if (player.IsMoving)
+        {
+            Debug.Log($"[InterestObj] Click BLOCKED on {gameObject.name}: player is moving");
             return;
+        }
 
         List<Vector3> points = pathDrawer.LastPathPoints;
         if (points.Count < 2)
             return;
 
+        Debug.Log($"[InterestObj] >>> OnClick: {gameObject.name}, points={points.Count}, Current={Current?.name}");
         OnSelected?.Invoke(this);
 
         lastRemovedIndex = 0;
