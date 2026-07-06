@@ -1,0 +1,243 @@
+{
+    "BuildID": "8ad9d683-b840-4d32-ad05-bbc35310c8c5",
+    "Command": "project:re",
+    "ProjectID": "a5bf603ff57ffb742b4205beb72682d9",
+    "ProjectStateHash": "cbc1cc3791f0914af724d096b5e3c7ed3ce24db34f550738ceaee289b561104e",
+    "StageCompletedAt": 2,
+    "EarliestFatalError": 0,
+    "StartTime": 1783351811449,
+    "EndTime": 1783351832356,
+    "PlaygroundUserID": 21453,
+    "OperatingSystem": "win32",
+    "TargetPlatform": "develop",
+    "UnityVersion": "2022.3.22f1",
+    "LunaVersion": "7.2.0",
+    "LogCount": 9,
+    "Logs": [
+        {
+            "LogID": "3c607927-6442-45ff-97d8-0253df086f7d",
+            "Order": 7,
+            "Timestamp": 1783350855389,
+            "Stage": 3,
+            "ErrorType": 1,
+            "ErrorCode": "LP3015",
+            "Description": "You are not the Game Ended API: LifeCycle.GameEnded",
+            "Details": [
+                "You are not using the Game Ended API: LifeCycle.GameEnded. Some ad networks require this call, please add the event to avoid the ad being rejected."
+            ],
+            "DescriptionValues": [
+                "LifeCycle",
+                "GameEnded"
+            ],
+            "DetailsValues": [
+                "LifeCycle",
+                "GameEnded"
+            ],
+            "LogCount": 1,
+            "LinePosition": null,
+            "FilePath": "",
+            "ClassName": "",
+            "MemberName": "",
+            "Severity": 0
+        },
+        {
+            "LogID": "a3327ae6-1978-406f-8b4f-00b75a6ab8fe",
+            "Order": 7,
+            "Timestamp": 1783350855389,
+            "Stage": 3,
+            "ErrorType": 3,
+            "ErrorCode": "LP3007",
+            "Description": "You are not using any custom events",
+            "Details": [
+                "You are not using any custom events. It is recommended to use custom events to have a better understanding of the playable."
+            ],
+            "DescriptionValues": [
+                ""
+            ],
+            "DetailsValues": [
+                ""
+            ],
+            "LogCount": 1,
+            "LinePosition": null,
+            "FilePath": "",
+            "ClassName": "",
+            "MemberName": "",
+            "Severity": 0
+        },
+        {
+            "LogID": "752e1a0b-d598-4c25-9ed4-f026d9cd1316",
+            "Order": 7,
+            "Timestamp": 1783350855390,
+            "Stage": 3,
+            "ErrorType": 3,
+            "ErrorCode": "LP3011",
+            "Description": "You are not using any LunaPlaygroundFields attributes.",
+            "Details": [
+                "You are not using any LunaPlaygroundFields attributes, it allows you to configure your playable to different concepts to find the best variation, which can drastically improve playable performance on all ad networks."
+            ],
+            "DescriptionValues": null,
+            "DetailsValues": null,
+            "LogCount": 1,
+            "LinePosition": null,
+            "FilePath": "",
+            "ClassName": "",
+            "MemberName": "",
+            "Severity": 0
+        },
+        {
+            "LogID": "2ce2194c-64e2-43f1-a7dc-57a5983bf42c",
+            "Timestamp": 1783351818034,
+            "Stage": 1,
+            "Severity": 0,
+            "ErrorType": 3,
+            "ErrorCode": "LP1040",
+            "Description": "URP ScreenSpaceAmbientOcclusion (SSAO) is active in URP UniversalRenderData.",
+            "Details": [
+                "The Unity Playworks Plugin doesn't directly support Unity's built-in SSAO. If you enable this effect in Unity, it will not appear in your final build. To use SSAO, you can enable it directly in Dev Environment or Creative Editor on Unity Playworks."
+            ],
+            "DescriptionValues": [],
+            "DetailsValues": [
+                "ScreenSpaceAmbientOcclusion"
+            ],
+            "LogCount": 1,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 3
+        },
+        {
+            "LogID": "87b24da1-e0a7-4d37-a6f1-aeb7b54a47ef",
+            "Timestamp": 1783351819993,
+            "Stage": 1,
+            "Severity": 0,
+            "ErrorType": 1,
+            "ErrorCode": "LP1023",
+            "Description": "Too many files for facebook platform",
+            "Details": [
+                "Too many files for facebook platform in use ($159) only $100 available"
+            ],
+            "DescriptionValues": [],
+            "DetailsValues": [
+                "159",
+                "100"
+            ],
+            "LogCount": 1,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 4
+        },
+        {
+            "LogID": "5498c7bb-578a-4212-8591-4b64731871aa",
+            "Timestamp": 1783351820009,
+            "Stage": 1,
+            "Severity": 0,
+            "ErrorType": 0,
+            "ErrorCode": "LP1027",
+            "Description": "This DOTween version is not supported",
+            "Details": [
+                "The incorrect DOTween version for this Unity version is in use, please update or downgrade to the recommended version {0} in the package manager. Go to Window → Package Manager."
+            ],
+            "DescriptionValues": [],
+            "DetailsValues": [
+                "1.2.705"
+            ],
+            "LogCount": 1,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 5
+        },
+        {
+            "LogID": "2d25acbc-e52e-44d9-9b41-f273e8f3776d",
+            "Timestamp": 1783351820009,
+            "Stage": 1,
+            "Severity": 0,
+            "ErrorType": 0,
+            "ErrorCode": "LP1032",
+            "Description": "Package(s) is not supported in Luna",
+            "Details": [
+                "Currently package(s) com.unity.timeline are not supported in Luna. We recommend you to remove it and workaround it's functionality."
+            ],
+            "DescriptionValues": [
+                "com.unity.timeline (1.8.12)"
+            ],
+            "DetailsValues": [
+                "com.unity.timeline"
+            ],
+            "LogCount": 1,
+            "FilePath": "D:/Unity Projects D/PlayableADS/Packages\\manifest.json",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 6
+        },
+        {
+            "LogID": "61e52158-65a3-458d-97ce-cd80cf7ca7b7",
+            "Timestamp": 1783351820009,
+            "Stage": 1,
+            "Severity": 0,
+            "ErrorType": 3,
+            "ErrorCode": "LP1002",
+            "Description": "Repeat wrap mode used on a texture with non power-of-two dimensions, this might not be rendered correctly.",
+            "Details": [
+                "Elements - Electricity 014 Charge_00001",
+                "Elements - Electricity 014 Charge_00002",
+                "Elements - Electricity 014 Charge_00003",
+                "Elements - Electricity 014 Charge_00004",
+                "Elements - Electricity 014 Charge_00005",
+                "Elements - Electricity 014 Charge_00006",
+                "Elements - Electricity 014 Charge_00007",
+                "Elements - Electricity 014 Charge_00008",
+                "Elements - Electricity 014 Charge_00009",
+                "Elements - Electricity 014 Charge_00010",
+                "Elements - Electricity 014 Charge_00011",
+                "Elements - Electricity 014 Charge_00012",
+                "Elements - Electricity 014 Charge_00013",
+                "Elements - Electricity 014 Charge_00014",
+                "Elements - Electricity 014 Charge_00015",
+                "Elements - Electricity 014 Charge_00016",
+                "Elements - Electricity 014 Charge_00017"
+            ],
+            "DescriptionValues": [],
+            "DetailsValues": [],
+            "LogCount": 17,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 7
+        },
+        {
+            "LogID": "e49d2096-d243-4b95-81a3-5335b7a88820",
+            "Timestamp": 1783351820009,
+            "Stage": 1,
+            "Severity": 0,
+            "ErrorType": 2,
+            "ErrorCode": "LP1010",
+            "Description": "Looks like a collider was scaled, this might affect performance.",
+            "Details": [
+                "Chest",
+                "jellyfish",
+                "Shark",
+                "Skat",
+                "Sprut",
+                "Hero",
+                "Enemy",
+                "Enemy (1)",
+                "Enemy (2)"
+            ],
+            "DescriptionValues": [],
+            "DetailsValues": [],
+            "LogCount": 9,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 8
+        }
+    ]
+}
