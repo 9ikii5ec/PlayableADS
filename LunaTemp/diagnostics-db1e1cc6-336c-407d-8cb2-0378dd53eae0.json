@@ -1,0 +1,152 @@
+{
+    "BuildID": "db1e1cc6-336c-407d-8cb2-0378dd53eae0",
+    "Command": "project:build",
+    "ProjectID": "a5bf603ff57ffb742b4205beb72682d9",
+    "ProjectStateHash": "a6141b649de74ecb59a98b3d4d60bd88fe096a94461c6de82ef045c027f0c9fa",
+    "StageCompletedAt": 2,
+    "EarliestFatalError": 0,
+    "StartTime": 1783343182644,
+    "EndTime": 1783343219327,
+    "PlaygroundUserID": 21453,
+    "OperatingSystem": "win32",
+    "TargetPlatform": "develop",
+    "UnityVersion": "2022.3.22f1",
+    "LunaVersion": "7.2.0",
+    "LogCount": 5,
+    "Logs": [
+        {
+            "LogID": "a5ee2d75-e557-455b-aefc-49ffdbf622c0",
+            "Timestamp": 1783343189860,
+            "Stage": 1,
+            "Severity": 0,
+            "ErrorType": 0,
+            "ErrorCode": "LP1030",
+            "Description": "TMP Font Asset uses unsupported 'Atlas Population Mode'",
+            "Details": [
+                "TMP Font Asset '{0}' uses Atlas Population Mode '{1}' which is not supported"
+            ],
+            "DescriptionValues": [],
+            "DetailsValues": [
+                "LiberationSans SDF - Fallback",
+                "Dynamic"
+            ],
+            "LogCount": 1,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 0
+        },
+        {
+            "LogID": "26997602-e6f7-4ca1-8027-915d5c149d56",
+            "Timestamp": 1783343203680,
+            "Stage": 1,
+            "Severity": 0,
+            "ErrorType": 3,
+            "ErrorCode": "LP1040",
+            "Description": "URP ScreenSpaceAmbientOcclusion (SSAO) is active in URP UniversalRenderData.",
+            "Details": [
+                "The Unity Playworks Plugin doesn't directly support Unity's built-in SSAO. If you enable this effect in Unity, it will not appear in your final build. To use SSAO, you can enable it directly in Dev Environment or Creative Editor on Unity Playworks."
+            ],
+            "DescriptionValues": [],
+            "DetailsValues": [
+                "ScreenSpaceAmbientOcclusion"
+            ],
+            "LogCount": 1,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 1
+        },
+        {
+            "LogID": "92ffb249-1e36-4b8a-a3ca-e04688a6f3a3",
+            "Timestamp": 1783343217695,
+            "Stage": 1,
+            "Severity": 1,
+            "ErrorType": 0,
+            "ErrorCode": "LP1025",
+            "Description": "ExportCollectionException: AnimationClipsCollection",
+            "Details": [
+                "Exception: ExportCollectionException\nAnimationClipsCollection\nName: Armature.003|Idle ( Path: Assets/_PlayableADS/Assets/Plb_008/ Materials/3D/mobs/Goblin_idel.fbx )\nAsset couldn't be serialized!",
+                "Caused by: Luna.Unity.EditorScripts.ProjectDiagnostics.MecanimSerializationException\nОшибка сериализации Mecanim (Avatar)! К сожалению, не получилось сериализовать данный ресурс. Возможно, сериализация не совместима с данной версией Unity. Пожалуйста, ислючите данный ресурс из экспортируемых или попробуйте использовать совместимую версию Unity.",
+                "Caused by: System.NullReferenceException\nObject reference not set to an instance of an object"
+            ],
+            "DescriptionValues": [
+                "AnimationClipsCollection\nName: Armature.003|Idle ( Path: Assets/_PlayableADS/Assets/Plb_008/ Materials/3D/mobs/Goblin_idel.fbx )\nAsset couldn't be serialized!",
+                "Ошибка сериализации Mecanim (Avatar)! К сожалению, не получилось сериализовать данный ресурс. Возможно, сериализация не совместима с данной версией Unity. Пожалуйста, ислючите данный ресурс из экспортируемых или попробуйте использовать совместимую версию Unity.",
+                "Object reference not set to an instance of an object"
+            ],
+            "DetailsValues": [
+                "Armature.003|Idle",
+                "Assets/_PlayableADS/Assets/Plb_008/ Materials/3D/mobs/Goblin_idel.fbx"
+            ],
+            "LogCount": 1,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 2
+        },
+        {
+            "LogID": "dbf0a6c9-2f56-4b5a-a328-ea53d1b2615a",
+            "Timestamp": 1783343217700,
+            "Stage": 1,
+            "Severity": 0,
+            "ErrorType": 3,
+            "ErrorCode": "LP1002",
+            "Description": "Repeat wrap mode used on a texture with non power-of-two dimensions, this might not be rendered correctly.",
+            "Details": [
+                "Elements - Electricity 014 Charge_00001",
+                "Elements - Electricity 014 Charge_00002",
+                "Elements - Electricity 014 Charge_00003",
+                "Elements - Electricity 014 Charge_00004",
+                "Elements - Electricity 014 Charge_00005",
+                "Elements - Electricity 014 Charge_00006",
+                "Elements - Electricity 014 Charge_00007",
+                "Elements - Electricity 014 Charge_00008",
+                "Elements - Electricity 014 Charge_00009",
+                "Elements - Electricity 014 Charge_00010",
+                "Elements - Electricity 014 Charge_00011",
+                "Elements - Electricity 014 Charge_00012",
+                "Elements - Electricity 014 Charge_00013",
+                "Elements - Electricity 014 Charge_00014",
+                "Elements - Electricity 014 Charge_00015",
+                "Elements - Electricity 014 Charge_00016",
+                "Elements - Electricity 014 Charge_00017"
+            ],
+            "DescriptionValues": [],
+            "DetailsValues": [],
+            "LogCount": 17,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 3
+        },
+        {
+            "LogID": "f245f48d-e5ad-4500-8a3b-7fa77b00ddc7",
+            "Timestamp": 1783343217700,
+            "Stage": 1,
+            "Severity": 0,
+            "ErrorType": 2,
+            "ErrorCode": "LP1010",
+            "Description": "Looks like a collider was scaled, this might affect performance.",
+            "Details": [
+                "Chest",
+                "Hero",
+                "Enemy",
+                "Enemy (1)",
+                "Enemy (2)"
+            ],
+            "DescriptionValues": [],
+            "DetailsValues": [],
+            "LogCount": 5,
+            "FilePath": "",
+            "LinePosition": 0,
+            "ClassName": "",
+            "MemberName": "",
+            "Order": 4
+        }
+    ]
+}

@@ -102,6 +102,7 @@ public class Player : Entity
                 _chest.PlayAnim();
                 _chest.interestObj.enabled = false;
 
+                _chest.PlaySound("403005__inspectorj__ui-confirmation-alert-a4");
                 PlaySound("Kick 1");
                 PlaySound("Male Yelling Victorious Yes 1");
 

@@ -11,13 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: -777816280, guid: 96d06a915b092ec4da69807cb98d566b, type: 3}
   m_Name: SVC_Luna
-  m_EditorClassIdentifier: EditorScripts.dll::Luna.Unity.Utils.Shaders.LunaSVC
+  m_EditorClassIdentifier: 
   _svcLunaVersion: 4
   _shaderVariants: []
   _usedByLunaBuild: []
   _includedShaderVariants: []
   _excludedShaderVariants: []
-  version: 32
+  version: 1
   _shaderParsedShaders: []
   _modifiedShaders: []
-  invalidShaders: 1
+  invalidShaders: 0

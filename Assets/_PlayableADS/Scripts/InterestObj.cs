@@ -87,7 +87,6 @@ public class InterestObj : MonoBehaviour
         if (player != null && player.transform.parent != null)
             pathDrawer.StepsParent = player.transform.parent;
         pathDrawer.ShowPath(pathDrawer.transform, transform, Waypoints);
-        OnSelected?.Invoke(this);
     }
 
     private void OnHoverExit()
@@ -107,6 +106,8 @@ public class InterestObj : MonoBehaviour
         List<Vector3> points = pathDrawer.LastPathPoints;
         if (points.Count < 2)
             return;
+
+        OnSelected?.Invoke(this);
 
         lastRemovedIndex = 0;
         player.MoveAlongPath(points);
