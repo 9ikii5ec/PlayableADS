@@ -166,7 +166,7 @@
         "disableAntiAliasing": true,
         "forceStableRandomSeed": false,
         "unusedModules": [],
-        "disableRuntimeAnalysisForCode": true,
+        "disableRuntimeAnalysisForCode": false,
         "disableRuntimeAnalysisForShaders": false,
         "useShadersCache": true,
         "usePreservativeDynamicBatching": true,

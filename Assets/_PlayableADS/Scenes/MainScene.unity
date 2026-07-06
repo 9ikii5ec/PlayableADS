@@ -282,6 +282,14 @@ PrefabInstance:
       propertyPath: animator
       value: 
       objectReference: {fileID: 587977125}
+    - target: {fileID: 7498535543388078191, guid: 727e34ae8502eec4ea71017377dad853, type: 3}
+      propertyPath: clips.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7498535543388078191, guid: 727e34ae8502eec4ea71017377dad853, type: 3}
+      propertyPath: clips.Array.data[1]
+      value: 
+      objectReference: {fileID: 8300000, guid: 1e0439e60ca556a4080e00a4bde9ae69, type: 3}
     - target: {fileID: 8167498024425683292, guid: 727e34ae8502eec4ea71017377dad853, type: 3}
       propertyPath: Waypoints.Array.size
       value: 2
@@ -719,6 +727,8 @@ GameObject:
   - component: {fileID: 411073131}
   - component: {fileID: 411073133}
   - component: {fileID: 411073134}
+  - component: {fileID: 411073135}
+  - component: {fileID: 411073136}
   m_Layer: 0
   m_Name: Skat
   m_TagString: Untagged
@@ -815,6 +825,39 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &411073135
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411073130}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.6, y: 4.92, z: 0.2}
+  m_Center: {x: 0, y: -0.00000047683716, z: 0}
+--- !u!114 &411073136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411073130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c0274c0f009d4c4abe512e212fbca75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &413603019
 GameObject:
   m_ObjectHideFlags: 0
@@ -2845,6 +2888,8 @@ GameObject:
   - component: {fileID: 1226715439}
   - component: {fileID: 1226715441}
   - component: {fileID: 1226715440}
+  - component: {fileID: 1226715442}
+  - component: {fileID: 1226715443}
   m_Layer: 0
   m_Name: Sprut
   m_TagString: Untagged
@@ -2941,6 +2986,39 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!65 &1226715442
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226715438}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.86, y: 3.16, z: 0.2}
+  m_Center: {x: -0.0000009536743, y: 0.0000009536743, z: -0.1}
+--- !u!114 &1226715443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226715438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c0274c0f009d4c4abe512e212fbca75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1238015226
 GameObject:
   m_ObjectHideFlags: 0
@@ -2952,6 +3030,8 @@ GameObject:
   - component: {fileID: 1238015227}
   - component: {fileID: 1238015229}
   - component: {fileID: 1238015230}
+  - component: {fileID: 1238015231}
+  - component: {fileID: 1238015232}
   m_Layer: 0
   m_Name: jellyfish
   m_TagString: Untagged
@@ -3048,6 +3128,39 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &1238015231
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238015226}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.4, y: 1.92, z: 0.2}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1238015232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238015226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c0274c0f009d4c4abe512e212fbca75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!95 &1298698209 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 6577970970492833321, guid: 727e34ae8502eec4ea71017377dad853, type: 3}
@@ -3526,6 +3639,8 @@ GameObject:
   - component: {fileID: 1552854797}
   - component: {fileID: 1552854799}
   - component: {fileID: 1552854798}
+  - component: {fileID: 1552854800}
+  - component: {fileID: 1552854801}
   m_Layer: 0
   m_Name: Shark
   m_TagString: Untagged
@@ -3622,6 +3737,39 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!65 &1552854800
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552854796}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.9200002, y: 1.9200002, z: 0.2}
+  m_Center: {x: 0, y: 0.00000023841858, z: 0}
+--- !u!114 &1552854801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1552854796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c0274c0f009d4c4abe512e212fbca75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1565683907
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3648,7 +3796,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5542485210267828256, guid: 727e34ae8502eec4ea71017377dad853, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6577970970492833321, guid: 727e34ae8502eec4ea71017377dad853, type: 3}
       propertyPath: m_ApplyRootMotion
@@ -3738,6 +3886,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2416339097838144180, guid: 727e34ae8502eec4ea71017377dad853, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1565683910}
     - targetCorrespondingSourceObject: {fileID: 2151782713243592922, guid: 727e34ae8502eec4ea71017377dad853, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
@@ -3747,6 +3898,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8766246337791933597, guid: 727e34ae8502eec4ea71017377dad853, type: 3}
   m_PrefabInstance: {fileID: 1565683907}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1565683909 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2416339097838144180, guid: 727e34ae8502eec4ea71017377dad853, type: 3}
+  m_PrefabInstance: {fileID: 1565683907}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1565683910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1565683909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c0274c0f009d4c4abe512e212fbca75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1701053115
 GameObject:
   m_ObjectHideFlags: 0
@@ -6531,6 +6699,10 @@ PrefabInstance:
     - target: {fileID: 1392058039447697625, guid: 065a0dba69606564bb0d6b118fdb2f2f, type: 3}
       propertyPath: m_Name
       value: Chest
+      objectReference: {fileID: 0}
+    - target: {fileID: 1392058039447697625, guid: 065a0dba69606564bb0d6b118fdb2f2f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3639068991774931008, guid: 065a0dba69606564bb0d6b118fdb2f2f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
